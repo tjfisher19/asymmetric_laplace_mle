@@ -81,7 +81,7 @@ ggsave(filename="plots/laplace_distro.png",
 ##########################################################
 
 df_order <- data.frame(
-  x=c(-4, -2.5, -1.2, 1.75, 3.5, 5.5, 7.25, 9),
+  x=c(-4, -2.1, -0.45, 2.55, 4.25, 5.5, 7.25, 9),
   y=0.00 ) |>
   mutate(Text = paste0("italic('X')[(", row_number(), ")]") )
 
@@ -94,21 +94,21 @@ df_d_terms <- data.frame(
          Text = paste0("italic('D')[", row_number(), "]"))
 
 df_renyi <- data.frame(
-  x=c(-3.0, -1.80, -0.61, 0.80, 2.55, 4.35, 6.35, 8.05),
+  x=c(-3.15, -1.25, 0.40, 1.80, 3.40, 4.85, 6.35, 8.05),
   y=0.0035,
   xlo = c(df_order$x[2:3], 0, 0, df_order$x[4:7]),
   xhi = c(df_order$x[1:3]+0.05, df_order$x[4:8]-0.05)
 ) |>
   #mutate(Distro = paste0("Exp(", c("italic(\u03C4)","2*italic(\u03C4)","3*italic(\u03C4)","5*(1-italic(\u03C4))","4*(1-italic(\u03C4))","3*(1-italic(\u03C4))","2*(1-italic(\u03C4))","(1-italic(\u03C4))"), ")"))
   #mutate(Distro = paste0("Exp(", c("*&tau;*","2<i>&tau;</i>","3<i>&tau;</i>","5(1-*&tau;*)","4(1-*&tau;*)","3(1-*&tau;*)","2(1-*&tau;*)","(1-*&tau;*)"), ")"))
-  mutate(Distro = c(r"($\text{Exp}(\tau$))",
-                    r"($\text{Exp}(2\tau$))",
-                    r"($\text{Exp}(3\tau$))",
-                    r"($\text{Exp}(5(1-\tau)$))",
-                    r"($\text{Exp}(4(1-\tau)$))",
-                    r"($\text{Exp}(3(1-\tau)$))",
-                    r"($\text{Exp}(2(1-\tau)$))",
-                    r"($\text{Exp}((1-\tau)$))") )
+  mutate(Distro = c(r"($\text{Exp}((1-\tau))$)",
+                    r"($\text{Exp}(2(1-\tau))$)",
+                    r"($\text{Exp}(3(1-\tau))$)",
+                    r"($\text{Exp}(5\tau)$)",
+                    r"($\text{Exp}(4\tau)$)",
+                    r"($\text{Exp}(3\tau)$)",
+                    r"($\text{Exp}(2\tau)$)",
+                    r"($\text{Exp}(\tau)$)") )
 
 options(xdvir.engine = "luatex")
 
@@ -120,8 +120,8 @@ ggplot() +
                 size=2.4,  color="gray30", family = "serif" ) + 
                 #fill=NA, label.color=NA, label.padding = grid::unit(rep(0,4), "pt")) +
   ## Draw Mode
-  annotate(geom="segment", x=-0.05, xend=-0.05, y=-0.004, yend=0.008, color="gray40"  ) +
-  annotate(geom="text", x=-0.05, y=-0.0110, label="italic(\u03B8)", size=3, parse=TRUE, family="serif") +
+  annotate(geom="segment", x=1.19, xend=1.19, y=-0.004, yend=0.008, color="gray40"  ) +
+  annotate(geom="text", x=1.19, y=-0.0110, label="italic(\u03B8)", size=3, parse=TRUE, family="serif") +
   ## Draw Order Statistics
   geom_point(data=df_order, aes(x=x, y=y) ) +
   geom_text(data=df_order, aes(x=x, y=y-0.015, label=Text), 
@@ -135,7 +135,7 @@ ggplot() +
 
 ggsave(filename="plots/conditionalRenyiDetail.eps",
        width=6, height=1.05, dpi=600,
-       device=cairo_pdf)
+       device=cairo_ps)
 ggsave(filename="plots/conditionalRenyiDetail.png",
        width=6, height=1.05, dpi=600,
        device = ragg::agg_png,
