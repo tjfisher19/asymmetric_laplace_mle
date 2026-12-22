@@ -328,15 +328,14 @@ ggplot(big_exp_df |> dplyr::filter(k<6)) +
   annotate(geom="text", x=data_spacings$spacings[20], y=0.65,
            label="Ball Bearings", color="gray20", family="serif") +
   scale_y_discrete(breaks = 1:5,
-                   labels = function(x) parse(text = paste0("italic(D)[", x, "]") )
+                   labels = c("1st", "2nd", "3rd", "4th", "5th" )
                    ) +
-  labs(x="Values of Spacings",
+  labs(x="Values of Scaled Spacings",
        y="Spacing") + 
   coord_cartesian(xlim=c(0,8) ) +
   theme_minimal() + 
   theme(legend.position = "none",
-        text = element_text(family="serif"),
-        axis.title.y = element_blank() ) 
+        text = element_text(family="serif") ) 
 
 
 
